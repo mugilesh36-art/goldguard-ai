@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldGuard AI – Gold Loan Protection System</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Prototype Notice Banner -->
+  <div class="demo-banner" role="status">
+    <div class="container demo-banner-inner">
+      <span class="demo-pill" data-i18n="demoBadge">HACKATHON PROTOTYPE</span>
+      <span data-i18n="demoBannerText">
+        Simulated banking security demo using sample data, simulated OTPs, and Demo AI predictions. Not connected to a real bank.
+      </span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="brandHomeBtn" aria-label="GoldGuard AI Home">
+        <svg class="brand-logo" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M22 3L6 9.5V21C6 31.2 12.8 39.6 22 42C31.2 39.6 38 31.2 38 21V9.5L22 3Z" fill="#0A2540" stroke="#C89B3C" stroke-width="2.5"/>
+          <circle cx="22" cy="21" r="8.5" fill="#C89B3C"/>
+          <path d="M18.5 21.2L21 23.7L26 18.5" stroke="#0A2540" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">GoldGuard <span class="gold-text">AI</span></span>
+          <span class="brand-sub" data-i18n="brandTagline">Gold Loan Protection System</span>
+        </div>
+      </a>
+
+      <div class="nav-search" id="globalSearchBox" role="search">
+        <span class="nav-search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="nav-search-input"
+          placeholder="Search loans, gold, FAQs..."
+          aria-label="Search GoldGuard AI"
+          autocomplete="off"
+        />
+        <div id="globalSearchResults" class="search-results hidden" role="listbox"></div>
+      </div>
+
+      <button class="nav-toggle" id="navToggleBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navMenu">
+        <a href="#how-it-works" class="nav-link" data-nav="home-section" data-i18n="navHow">How It Works</a>
+        <a href="#security-features" class="nav-link" data-nav="home-section" data-i18n="navFeatures">Security</a>
+        <a href="#help-section" class="nav-link" data-nav="help" data-i18n="navHelp">Help &amp; FAQ</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+        </div>
+
+        <div id="navAuthGuest" class="nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="navCustomerLoginBtn" data-i18n="btnCustomerLogin">Customer Login</button>
+          <button type="button" class="btn btn-gold btn-sm" id="navStaffLoginBtn" data-i18n="btnStaffLogin">Bank Staff Login</button>
+          <button type="button" class="btn btn-primary btn-sm" id="navAdminLoginBtn" data-i18n="btnAdminPortal">Admin Fraud Desk</button>
+        </div>
+
+        <div id="navAuthUser" class="nav-actions hidden">
+          <button type="button" class="btn btn-gold-soft btn-sm" id="navNotifBtn" title="Notifications">
+            <span data-i18n="btnAlerts">Alerts</span>
+            <span class="badge-count" id="navNotifCount">0</span>
+          </button>
+          <span class="user-chip" id="navUserChip">User</span>
+          <button type="button" class="btn btn-outline btn-sm" id="navDashboardBtn" data-i18n="btnDashboard">Dashboard</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="navLogoutBtn" data-i18n="btnLogout">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="appMain">
+    <!-- ==================== LANDING PAGE VIEW ==================== -->
+    <section id="landingView">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content fade-up">
+            <div class="eyebrow-pill" data-i18n="heroPill">Customer-First Gold Loan Security</div>
+            <h1 class="hero-title" data-i18n="heroTitle">Your Gold. Your Money. Your Security.</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              GoldGuard AI protects gold-loan customers from unauthorized loans, missing jewellery, and branch fraud. No loan can ever be approved without your verified identity and OTP confirmation.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary btn-lg" id="heroCustomerLoginBtn">
+                <span class="btn-icon" aria-hidden="true">👤</span>
+                <span data-i18n="btnCustomerLogin">Customer Login</span>
+              </button>
+              <button type="button" class="btn btn-gold btn-lg" id="heroStaffLoginBtn">
+                <span class="btn-icon" aria-hidden="true">🏦</span>
+                <span data-i18n="btnStaffLogin">Bank Staff Login</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="heroAdminLoginBtn">
+                <span data-i18n="btnAdminPortal">Admin Fraud Desk</span>
+              </button>
+            </div>
+            <div class="trust-row">
+              <div class="trust-item">
+                <strong data-i18n="trust1Title">100% Customer Consent</strong>
+                <span data-i18n="trust1Sub">OTP lock before loan release</span>
+              </div>
+              <div class="trust-item">
+                <strong data-i18n="trust2Title">QR Gold Certificate</strong>
+                <span data-i18n="trust2Sub">Photo, weight &amp; purity proof</span>
+              </div>
+              <div class="trust-item">
+                <strong data-i18n="trust3Title">Tamper-Proof History</strong>
+                <span data-i18n="trust3Sub">Every action timestamped</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual fade-up">
+            <div class="security-preview-card">
+              <div class="preview-header">
+                <span class="preview-dot green"></span>
+                <span data-i18n="previewHeader">Live Protection Checklist</span>
+                <span class="preview-tag" data-i18n="previewDemoTag">DEMO</span>
+              </div>
+              <div class="preview-stages">
+                <div class="preview-stage done">
+                  <div class="stage-num">1</div>
+                  <div>
+                    <strong data-i18n="stage1">Application Received</strong>
+                    <p data-i18n="previewS1Desc">Customer &amp; branch details recorded</p>
+                  </div>
+                </div>
+                <div class="preview-stage done">
+                  <div class="stage-num">2</div>
+                  <div>
+                    <strong data-i18n="stage2">Gold Verified</strong>
+                    <p data-i18n="previewS2Desc">Photo, weight, purity &amp; QR certificate</p>
+                  </div>
+                </div>
+                <div class="preview-stage active">
+                  <div class="stage-num">3</div>
+                  <div>
+                    <strong data-i18n="stage3">Customer Approval</strong>
+                    <p data-i18n="previewS3Desc">Customer verifies OTP &amp; approves</p>
+                  </div>
+                </div>
+                <div class="preview-stage">
+                  <div class="stage-num">4</div>
+                  <div>
+                    <strong data-i18n="stage4">Loan Approved</strong>
+                    <p data-i18n="previewS4Desc">Protected &amp; audited release</p>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-footer-alert">
+                <span>🛡️</span>
+                <span data-i18n="previewFooter">Staff cannot bypass Step 3. Demo AI watches for duplicates &amp; discrepancies.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learn How It Works (3 Steps) -->
+      <section id="how-it-works" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="howKicker">SIMPLE 3-STEP PROTECTION</span>
+            <h2 class="section-title" data-i18n="howTitle">Learn How It Works</h2>
+            <p class="section-desc" data-i18n="howDesc">Designed for clarity and peace of mind—understand every step in plain language.</p>
+          </div>
+          <div class="cards-grid-3">
+            <article class="info-card">
+              <div class="step-badge">01</div>
+              <div class="card-icon">✅</div>
+              <h3 data-i18n="step1Title">Customer Approval</h3>
+              <p data-i18n="step1Body">Before any loan is finalized, we verify your identity, send a simulated OTP, and ask you to approve or reject the loan yourself.</p>
+            </article>
+            <article class="info-card">
+              <div class="step-badge">02</div>
+              <div class="card-icon">🪙</div>
+              <h3 data-i18n="step2Title">Gold Verification</h3>
+              <p data-i18n="step2Body">Bank staff photograph your jewellery, record exact weight, purity, and value, and issue a unique QR code and Digital Gold Certificate.</p>
+            </article>
+            <article class="info-card">
+              <div class="step-badge">03</div>
+              <div class="card-icon">🔒</div>
+              <h3 data-i18n="step3Title">Loan Security</h3>
+              <p data-i18n="step3Body">Our Demo AI Fraud Monitor checks for duplicate gold, missing inventory, or unauthorized requests while saving an unchangeable audit history.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security Features -->
+      <section id="security-features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="secKicker">BANK-GRADE SAFEGUARDS</span>
+            <h2 class="section-title" data-i18n="secTitle">Security Features Built for Trust</h2>
+          </div>
+          <div class="cards-grid-4">
+            <div class="feature-card">
+              <div class="feature-icon">📲</div>
+              <h3 data-i18n="feat1Title">OTP Consent Lock</h3>
+              <p data-i18n="feat1Body">Loans stay locked until the customer approves with identity + OTP verification. Rejecting blocks the loan immediately.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📜</div>
+              <h3 data-i18n="feat2Title">Digital Gold Certificate</h3>
+              <p data-i18n="feat2Body">Every deposited ornament gets a tamper-evident QR code certificate showing weight, purity, photo, and vault status.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🤖</div>
+              <h3 data-i18n="feat3Title">Demo AI Fraud Detection</h3>
+              <p data-i18n="feat3Body">Flags loans without approval, duplicate hallmarks, unusual staff spikes, missing vault gold, and multiple rapid applications.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⛓️</div>
+              <h3 data-i18n="feat4Title">Immutable Audit Ledger</h3>
+              <p data-i18n="feat4Body">Every action is timestamped and hash-chained so nobody can silently alter or delete historical records.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help, Step-by-Step Guide, FAQ & Contact -->
+      <section id="help-section" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="helpKicker">SUPPORT &amp; GUIDANCE</span>
+            <h2 class="section-title" data-i18n="helpTitle">Help Center &amp; Frequently Asked Questions</h2>
+            <p class="section-desc" data-i18n="helpDesc">Clear explanations for first-time users, step-by-step guides, and support contacts.</p>
+          </div>
+
+          <div class="help-grid">
+            <!-- Step-by-Step Guide -->
+            <div class="panel-card">
+              <h3 class="panel-title" data-i18n="guideTitle">Step-by-Step Guide for Customers</h3>
+              <ol class="guide-list">
+                <li data-i18n="guide1"><strong>Log in</strong> using the Customer Login button with your demo account.</li>
+                <li data-i18n="guide2"><strong>Check your loan</strong> in the 4-stage tracker to see if your gold has been verified.</li>
+                <li data-i18n="guide3"><strong>Verify your identity</strong> by entering the last 4 digits of your ID to receive a simulated OTP.</li>
+                <li data-i18n="guide4"><strong>Approve or Reject:</strong> Click Approve only if you requested the loan. Click Reject if it looks suspicious.</li>
+                <li data-i18n="guide5"><strong>Save your certificate:</strong> Open "View Certificate &amp; QR" under My Jewellery Records anytime.</li>
+              </ol>
+
+              <div class="contact-box">
+                <h4 data-i18n="contactTitle">Contact &amp; Help Desk (Prototype Support)</h4>
+                <p data-i18n="contactLine1"><strong>Toll-Free Demo Helpline:</strong> 1800-000-4653 (Demo Only)</p>
+                <p data-i18n="contactLine2"><strong>Fraud Desk Email:</strong> support@goldguard-demo.local</p>
+                <p data-i18n="contactLine3"><strong>Hours:</strong> 24/7 Automated Alert Desk (Prototype)</p>
+              </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="panel-card">
+              <h3 class="panel-title" data-i18n="faqTitle">Frequently Asked Questions</h3>
+              <div class="faq-list" id="faqAccordion">
+                <div class="faq-item open">
+                  <button type="button" class="faq-question" data-i18n="faq1Q">Can bank staff approve a gold loan without my permission?</button>
+                  <div class="faq-answer" data-i18n="faq1A">No. GoldGuard AI blocks final loan approval until you verify your identity and confirm the OTP. Any bypass attempt triggers an immediate Critical Fraud Alert to the administrator.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" data-i18n="faq2Q">What if I receive an OTP for a loan I did not apply for?</button>
+                  <div class="faq-answer" data-i18n="faq2A">Click "Reject Unauthorized Request" on your dashboard or use the "Report a Problem" button. The loan is frozen immediately and the Bank Administrator is notified.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" data-i18n="faq3Q">How do I know my pledged jewellery details are accurate?</button>
+                  <div class="faq-answer" data-i18n="faq3A">Under "My Jewellery Records", you can view the uploaded photograph, exact weight in grams, purity, estimated value, unique QR code, and printable Digital Gold Certificate.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-question" data-i18n="faq4Q">Is this connected to a real bank or real AI credit bureau?</button>
+                  <div class="faq-answer" data-i18n="faq4A">No. This is a hackathon demonstration prototype using sample data, simulated OTPs, and clearly labeled Demo AI fraud predictions.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== CUSTOMER DASHBOARD ==================== -->
+    <section id="customerDashboardView" class="dashboard-view hidden">
+      <div class="container">
+        <div class="dash-header">
+          <div>
+            <span class="role-badge customer" data-i18n="roleCustomerBadge">Customer Portal</span>
+            <h1 id="custWelcomeTitle">Welcome</h1>
+            <p class="muted" data-i18n="custSubtitle">Review your gold loans, verify OTP requests, view jewellery certificates, and report issues.</p>
+          </div>
+          <div class="dash-header-actions">
+            <button type="button" class="btn btn-danger" id="custReportProblemBtn" data-i18n="btnReportProblem">Report a Problem</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4" id="custKpiGrid"></div>
+
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-cust-tab="loans" data-i18n="tabMyLoans">My Gold Loans</button>
+          <button type="button" class="tab-btn" data-cust-tab="jewellery" data-i18n="tabMyJewellery">My Jewellery Records</button>
+          <button type="button" class="tab-btn" data-cust-tab="activity" data-i18n="tabActivity">Recent Activity &amp; Notifications</button>
+          <button type="button" class="tab-btn" data-cust-tab="help" data-i18n="tabHelp">Help &amp; Guide</button>
+        </div>
+
+        <div id="custTabLoans" class="tab-panel"></div>
+        <div id="custTabJewellery" class="tab-panel hidden"></div>
+        <div id="custTabActivity" class="tab-panel hidden"></div>
+        <div id="custTabHelp" class="tab-panel hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BANK STAFF DASHBOARD ==================== -->
+    <section id="staffDashboardView" class="dashboard-view hidden">
+      <div class="container">
+        <div class="dash-header">
+          <div>
+            <span class="role-badge staff" data-i18n="roleStaffBadge">Bank Staff Portal</span>
+            <h1 id="staffWelcomeTitle">Staff Workspace</h1>
+            <p class="muted" data-i18n="staffSubtitle">Register customer applications, record verified jewellery with photos &amp; QR certificates, and monitor pending customer approvals.</p>
+          </div>
+          <div class="dash-header-actions">
+            <button type="button" class="btn btn-outline" id="staffOpenRegCustomerBtn" data-i18n="btnNewCustomer">+ Register Customer</button>
+            <button type="button" class="btn btn-primary" id="staffOpenNewLoanBtn" data-i18n="btnNewLoan">+ Submit Loan Request</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4" id="staffKpiGrid"></div>
+
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-staff-tab="pending" data-i18n="tabPendingApprovals">Loan Requests &amp; Pending Approvals</button>
+          <button type="button" class="tab-btn" data-staff-tab="verify" data-i18n="tabVerifyGold">Gold Verification &amp; QR</button>
+          <button type="button" class="tab-btn" data-staff-tab="customers" data-i18n="tabCustomers">Registered Customers</button>
+        </div>
+
+        <div id="staffTabPending" class="tab-panel"></div>
+        <div id="staffTabVerify" class="tab-panel hidden"></div>
+        <div id="staffTabCustomers" class="tab-panel hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section id="adminDashboardView" class="dashboard-view hidden">
+      <div class="container">
+        <div class="dash-header">
+          <div>
+            <span class="role-badge admin" data-i18n="roleAdminBadge">Bank Administrator &amp; Fraud Desk</span>
+            <h1 id="adminWelcomeTitle">Admin Security Center</h1>
+            <p class="muted" data-i18n="adminSubtitle">Monitor branch activity, Demo AI fraud alerts, customer complaints, and immutable audit records.</p>
+          </div>
+          <div class="dash-header-actions">
+            <button type="button" class="btn btn-primary" id="adminAddUserBtn" data-i18n="btnAddUser">+ Add Staff / User</button>
+            <button type="button" class="btn btn-gold" id="adminRunAiScanBtn" data-i18n="btnRunAiScan">Run Demo AI Fraud Scan</button>
+            <button type="button" class="btn btn-outline" id="adminVerifyAuditBtn" data-i18n="btnVerifyAudit">Verify Audit Chain</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4" id="adminKpiGrid"></div>
+
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-admin-tab="overview" data-i18n="tabOverview">Analytics &amp; Branch Reports</button>
+          <button type="button" class="tab-btn" data-admin-tab="alerts" data-i18n="tabFraudAlerts">Demo AI Fraud Alerts</button>
+          <button type="button" class="tab-btn" data-admin-tab="complaints" data-i18n="tabComplaints">Customer Complaints</button>
+          <button type="button" class="tab-btn" data-admin-tab="users" data-i18n="tabUsers">Users &amp; Staff</button>
+          <button type="button" class="tab-btn" data-admin-tab="audit" data-i18n="tabAuditHistory">Immutable Audit History</button>
+        </div>
+
+        <div id="adminTabOverview" class="tab-panel"></div>
+        <div id="adminTabAlerts" class="tab-panel hidden"></div>
+        <div id="adminTabComplaints" class="tab-panel hidden"></div>
+        <div id="adminTabUsers" class="tab-panel hidden"></div>
+        <div id="adminTabAudit" class="tab-panel hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GoldGuard AI – Gold Loan Protection System</strong>
+        <p class="muted" data-i18n="footerDisclaimer">Hackathon Security Prototype. Uses simulated OTPs, sample records, and Demo AI predictions. Never connected to a real bank.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#how-it-works" data-i18n="navHow">How It Works</a>
+        <a href="#security-features" data-i18n="navFeatures">Security</a>
+        <a href="#help-section" data-i18n="navHelp">Help &amp; FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Login Modal -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="loginModalTitle">Sign In to GoldGuard AI</h2>
+        <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="role-tabs" id="loginRoleTabs">
+          <button type="button" class="role-tab active" data-role="customer" data-i18n="roleCustomer">Customer</button>
+          <button type="button" class="role-tab" data-role="staff" data-i18n="roleStaff">Bank Staff</button>
+          <button type="button" class="role-tab" data-role="admin" data-i18n="roleAdmin">Admin Fraud Desk</button>
+        </div>
+
+        <div id="customerAuthToggle" style="display:flex;gap:8px;margin-bottom:14px;">
+          <button type="button" class="btn btn-sm btn-primary" id="authModeSignInBtn" style="flex:1;" data-i18n="btnSignInMode">Sign In</button>
+          <button type="button" class="btn btn-sm btn-outline" id="authModeSignUpBtn" style="flex:1;" data-i18n="btnAddCustomerMode">+ New Customer Sign Up</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginUsername" data-i18n="lblUsername">Username</label>
+            <input type="text" id="loginUsername" required placeholder="e.g. priya.kumar" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword" data-i18n="lblPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password" />
+          </div>
+          <div class="form-error hidden" id="loginError"></div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSignIn">Sign In Securely</button>
+          <button type="button" class="btn btn-gold btn-block" id="openLoginFaceIdBtn" style="margin-top:10px;" data-i18n="btnFaceIdLogin">
+            🪪 Verify with Front Camera (Face ID Access)
+          </button>
+        </form>
+
+        <div id="loginFacePanel" class="hidden" style="text-align:center;">
+          <p style="margin:0 0 12px;font-size:0.94rem;">
+            <strong>Front Camera Face Verification:</strong> Look at your front camera to verify your identity and unlock access.
+          </p>
+          <div class="faceid-scanner">
+            <video id="loginFaceVideo" class="faceid-video hidden" autoplay playsinline muted></video>
+            <div id="loginFacePlaceholder" style="text-align:center;color:#E5ECF4;padding:20px;">
+              <div style="font-size:3rem;margin-bottom:6px;">📷</div>
+              <div style="font-weight:700;">Starting Front Camera…</div>
+              <div style="font-size:0.82rem;color:#A9BAD0;">Please allow camera access in your browser</div>
+            </div>
+            <div class="faceid-ring"></div>
+            <div class="faceid-scan-line"></div>
+          </div>
+          <div id="loginFaceStatus" class="muted" style="margin-bottom:12px;font-size:0.9rem;">Requesting front camera permission...</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="loginFaceCaptureBtn" disabled>Scan Face &amp; Grant Access</button>
+            <button type="button" class="btn btn-gold btn-sm" id="loginFaceDemoBtn">Demo Face Scan (No Camera)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="loginFaceBackBtn">Back to Password</button>
+          </div>
+        </div>
+
+        <form id="customerSignupForm" class="hidden" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="suFullName">Full Name</label>
+              <input type="text" id="suFullName" required placeholder="e.g. Karthik Raja" />
+            </div>
+            <div class="form-group">
+              <label for="suUsername">Username</label>
+              <input type="text" id="suUsername" required placeholder="e.g. karthik.raja" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="suPhone">Mobile Number</label>
+              <input type="text" id="suPhone" required placeholder="+91-98400-12345" />
+            </div>
+            <div class="form-group">
+              <label for="suEmail">Email</label>
+              <input type="email" id="suEmail" required placeholder="karthik.demo@example.com" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="suIdLast4">ID Last 4 Digits (OTP check)</label>
+              <input type="text" id="suIdLast4" maxlength="4" required placeholder="e.g. 6420" />
+            </div>
+            <div class="form-group">
+              <label for="suBranch">Home Branch</label>
+              <input type="text" id="suBranch" required value="Chennai T. Nagar" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="suPassword">Password (min 6 chars)</label>
+            <input type="password" id="suPassword" required placeholder="Create demo password" />
+          </div>
+          <div class="form-error hidden" id="signupError"></div>
+          <button type="submit" class="btn btn-gold btn-block">Create Customer Account &amp; Sign In</button>
+        </form>
+
+        <div class="demo-creds-box">
+          <p class="demo-creds-title" data-i18n="demoCredsTitle">One-Click Demo Accounts (Sample Data Only):</p>
+          <div class="demo-creds-grid">
+            <button type="button" class="demo-fill-btn" data-demo-user="priya.kumar" data-demo-pass="Customer@123" data-demo-role="customer">
+              <strong>Customer: Priya Kumar</strong>
+              <span>Has pending OTP approval (ID last 4: 4821)</span>
+            </button>
+            <button type="button" class="demo-fill-btn" data-demo-user="ravi.shankar" data-demo-pass="Customer@123" data-demo-role="customer">
+              <strong>Customer: Ravi Shankar</strong>
+              <span>Has verified gold &amp; flagged loan (ID: 7390)</span>
+            </button>
+            <button type="button" class="demo-fill-btn" data-demo-user="arun.staff" data-demo-pass="Staff@123" data-demo-role="staff">
+              <strong>Bank Staff: Arun Venkatesh</strong>
+              <span>Chennai T. Nagar Branch</span>
+            </button>
+            <button type="button" class="demo-fill-btn" data-demo-user="lakshmi.admin" data-demo-pass="Admin@123" data-demo-role="admin">
+              <strong>Administrator: Lakshmi N.</strong>
+              <span>Head Office AI Fraud Desk</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Action / Detail Modal -->
+  <div class="modal-backdrop hidden" id="genericModal" role="dialog" aria-modal="true" aria-labelledby="genericModalTitle">
+    <div class="modal-card modal-lg" id="genericModalCard">
+      <div class="modal-header no-print">
+        <h2 id="genericModalTitle">Details</h2>
+        <button type="button" class="modal-close" data-close-modal="genericModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="genericModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Notification / Simulated SMS Drawer -->
+  <aside class="notif-drawer hidden" id="notifDrawer" aria-label="Notifications">
+    <div class="drawer-header">
+      <h3 data-i18n="drawerTitle">Notifications &amp; Simulated OTPs</h3>
+      <button type="button" class="modal-close" id="closeNotifDrawerBtn">&times;</button>
+    </div>
+    <div class="drawer-body" id="notifDrawerBody"></div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/qr.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

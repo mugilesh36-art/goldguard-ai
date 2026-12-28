@@ -1,0 +1,25 @@
+# Python & Virtual Environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+
+# Runtime Databases & User Uploads
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+static/uploads/jewellery/*
+!static/uploads/jewellery/.gitkeep
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
